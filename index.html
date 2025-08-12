@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTRO-BOOK Pro</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Angular JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --border-radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8faff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .container-fluid {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6)); }
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Glass Card Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        /* Form Styling */
+        .form-section {
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        /* Enhanced Form Inputs */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-control, .form-control-file {
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control:focus, .form-control-file:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Image Upload Area */
+        .image-upload {
+            border: 3px dashed rgba(102, 126, 234, 0.3);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            position: relative;
+        }
+
+        .radio-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px 20px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 25px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .radio-item input[type="radio"]:checked + label {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Enhanced Buttons */
+        .btn-modern {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+
+        /* Preview Card */
+        .preview-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .preview-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(102, 126, 234, 0.3);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .info-section h3 {
+            color: var(--primary-color);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: var(--text-light);
+            flex: 1;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Dark Theme */
+        body.dark-theme {
+            --text-dark: #e2e8f0;
+            --text-light: #a0aec0;
+            --bg-light: #1a202c;
+            background: #0f1419;
+        }
+
+        body.dark-theme .glass-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .form-control {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-dark);
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Skills & Achievements Styles */
+        .skill-item {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .achievement-item {
+            background: rgba(240, 147, 251, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body ng-app="IntroBookApp" ng-controller="MainController">
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Floating Action Button -->
+    <button class="fab tooltip" onclick="scrollToTop()" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+        <span class="tooltiptext">Back to Top</span>
+    </button>
+
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-user-circle"></i> INTRO-BOOK Pro</h1>
+            <p>Create stunning personal profiles with our advanced profile builder</p>
+        </div>
+
+        <div class="row">
+            <!-- Form Section -->
+            <div class="col-lg-6">
+                <!-- Basic Information -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-user"></i> Basic Information</h2>
+                    
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        <div class="image-upload" onclick="document.getElementById('avatar').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h5>Click to upload your photo</h5>
+                            <p>PNG, JPG up to 10MB</p>
+                            <input type="file" id="avatar" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-signature"></i> Full Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Enter your full name" ng-model="profile.name">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                                <input type="number" class="form-control" id="age" placeholder="Your age" ng-model="profile.age">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="dob"><i class="fas fa-calendar-alt"></i> Date of Birth</label>
+                                <input type="date" class="form-control" id="dob" ng-model="profile.dob">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> Gender</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="male" name="gender" ng-model="profile.gender" value="Male">
+                                <label for="male"><i class="fas fa-mars"></i> Male</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="female" name="gender" ng-model="profile.gender" value="Female">
+                                <label for="female"><i class="fas fa-venus"></i> Female</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="other" name="gender" ng-model="profile.gender" value="Other">
+                                <label for="other"><i class="fas fa-genderless"></i> Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="bloodgroup"><i class="fas fa-tint"></i> Blood Group</label>
+                                <select class="form-control" id="bloodgroup" ng-model="profile.bloodgroup">
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="nationality"><i class="fas fa-flag"></i> Nationality</label>
+                                <input type="text" class="form-control" id="nationality" placeholder="Your nationality" ng-model="profile.nationality">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-address-book"></i> Contact Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com" ng-model="profile.email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 123-4567" ng-model="profile.phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <textarea class="form-control" id="address" rows="3" placeholder="Your complete address" ng-model="profile.address"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="city"><i class="fas fa-city"></i> City</label>
+                                <input type="text" class="form-control" id="city" placeholder="Your city" ng-model="profile.city">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="country"><i class="fas fa-globe"></i> Country</label>
+                                <input type="text" class="form-control" id="country" placeholder="Your country" ng-model="profile.country">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Information -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-users"></i> Family Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="fathername"><i class="fas fa-male"></i> Father's Name</label>
+                        <input type="text" class="form-control" id="fathername" placeholder="Father's full name" ng-model="profile.fathername">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mothername"><i class="fas fa-female"></i> Mother's Name</label>
+                        <input type="text" class="form-control" id="mothername" placeholder="Mother's full name" ng-model="profile.mothername">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="siblings"><i class="fas fa-user-friends"></i> Number of Siblings</label>
+                                <input type="number" class="form-control" id="siblings" placeholder="0" ng-model="profile.siblings">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="maritalstatus"><i class="fas fa-heart"></i> Marital Status</label>
+                                <select class="form-control" id="maritalstatus" ng-model="profile.maritalstatus">
+                                    <option value="">Select Status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Divorced">Divorced</option>
+                                    <option value="Widowed">Widowed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education & Career -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education & Career</h2>
+                    
+                    <div class="form-group">
+                        <label for="profession"><i class="fas fa-briefcase"></i> Current Profession</label>
+                        <input type="text" class="form-control" id="profession" placeholder="Your current job title" ng-model="profile.profession">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company"><i class="fas fa-building"></i> Company/Organization</label>
+                        <input type="text" class="form-control" id="company" placeholder="Where you work" ng-model="profile.company">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education"><i class="fas fa-university"></i> Highest Education</label>
+                        <input type="text" class="form-control" id="education" placeholder="Degree, University/College" ng-model="profile.education">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills"><i class="fas fa-tools"></i> Skills (comma separated)</label>
+                        <textarea class="form-control" id="skills" rows="3" placeholder="JavaScript, Python, Design, Communication..." ng-model="profile.skills"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience"><i class="fas fa-chart-line"></i> Work Experience</label>
+                        <textarea class="form-control" id="experience" rows="4" placeholder="Describe your work experience..." ng-model="profile.experience"></textarea>
+                    </div>
+                </div>
+
+                <!-- Personal Interests -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-heart"></i> Personal Interests</h2>
+                    
+                    <div class="form-group">
+                        <label for="hobbies"><i class="fas fa-palette"></i> Hobbies</label>
+                        <textarea class="form-control" id="hobbies" rows="3" placeholder="Reading, Photography, Gaming, Cooking..." ng-model="profile.hobbies"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests"><i class="fas fa-star"></i> Interests</label>
+                        <textarea class="form-control" id="interests" rows="3" placeholder="Technology, Music, Travel, Sports..." ng-model="profile.interests"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goals"><i class="fas fa-bullseye"></i> Life Goals</label>
+                        <textarea class="form-control" id="goals" rows="3" placeholder="What do you want to achieve in life?" ng-model="profile.goals"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="achievements"><i class="fas fa-trophy"></i> Achievements</label>
+                        <textarea class="form-control" id="achievements" rows="3" placeholder="Your proud achievements..." ng-model="profile.achievements"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="languages"><i class="fas fa-language"></i> Languages (comma separated)</label>
+                        <input type="text" class="form-control" id="languages" placeholder="English, Spanish, French..." ng-model="profile.languages">
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-share-alt"></i> Social Media</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                                <input type="url" class="form-control" id="linkedin" placeholder="https://linkedin.com/in/yourprofile" ng-model="profile.linkedin">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="twitter"><i class="fab fa-twitter"></i> Twitter</label>
+                                <input type="url" class="form-control" id="twitter" placeholder="https://twitter.com/yourusername" ng-model="profile.twitter">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="github"><i class="fab fa-github"></i> GitHub</label>
+                                <input type="url" class="form-control" id="github" placeholder="https://github.com/yourusername" ng-model="profile.github">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="website"><i class="fas fa-globe"></i> Personal Website</label>
+                                <input type="url" class="form-control" id="website" placeholder="https://yourwebsite.com" ng-model="profile.website">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="glass-card form-section">
+                    <h2 class="section-title"><i class="fas fa-plus-circle"></i> Additional Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="quote"><i class="fas fa-quote-left"></i> Favorite Quote</label>
+                        <textarea class="form-control" id="quote" rows="2" placeholder="Your favorite motivational quote..." ng-model="profile.quote"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio"><i class="fas fa-user-edit"></i> Bio/About Me</label>
+                        <textarea class="form-control" id="bio" rows="4" placeholder="Write a brief description about yourself..." ng-model="profile.bio"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="zodiac"><i class="fas fa-star-and-crescent"></i> Zodiac Sign</label>
+                                <select class="form-control" id="zodiac" ng-model="profile.zodiac">
+                                    <option value="">Select Zodiac Sign</option>
+                                    <option value="Aries">Aries ♈</option>
+                                    <option value="Taurus">Taurus ♉</option>
+                                    <option value="Gemini">Gemini ♊</option>
+                                    <option value="Cancer">Cancer ♋</option>
+                                    <option value="Leo">Leo ♌</option>
+                                    <option value="Virgo">Virgo ♍</option>
+                                    <option value="Libra">Libra ♎</option>
+                                    <option value="Scorpio">Scorpio ♏</option>
+                                    <option value="Sagittarius">Sagittarius ♐</option>
+                                    <option value="Capricorn">Capricorn ♑</option>
+                                    <option value="Aquarius">Aquarius ♒</option>
+                                    <option value="Pisces">Pisces ♓</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="personality"><i class="fas fa-brain"></i> Personality Type</label>
+                                <input type="text" class="form-control" id="personality" placeholder="e.g., INTJ, ENFP..." ng-model="profile.personality">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-4">
+                    <button type="button" class="btn btn-modern btn-lg" onclick="updatePreview()">
+                        <i class="fas fa-eye"></i> Preview Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="col-lg-6">
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-header">
+                        <h1>{{ profile.name || 'Your Name' | uppercase }}'s Profile</h1>
+                        <div class="avatar-container">
+                            <img id="avatarPreview" class="avatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZjNmNGY2Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTAwIDkwYzE2LjU2OSAwIDMwLTEzLjQzMSAzMC0zMFMxMTYuNTY5IDMwIDEwMCAzMCA3MCA0My40MzEgNzAgNjBzMTMuNDMxIDMwIDMwIDMwem0wIDIwYy0zMy4xMzcgMC02MCAyNi44NjMtNjAgNjBoMTIwYzAtMzMuMTM3LTI2Ljg2My02MC02MC02MHoiIGZpbGw9IiM5Y2E0YWYiLz4KPC9zdmc+" alt="Avatar">
+                        </div>
+                        <div class="social-links" ng-if="profile.linkedin || profile.twitter || profile.github || profile.website">
+                            <a href="{{ profile.linkedin }}" target="_blank" class="social-link" ng-if="profile.linkedin">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="{{ profile.twitter }}" target="_blank" class="social-link" ng-if="profile.twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="{{ profile.github }}" target="_blank" class="social-link" ng-if="profile.github">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="{{ profile.website }}" target="_blank" class="social-link" ng-if="profile.website">
+                                <i class="fas fa-globe"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bio Section -->
+                    <div class="info-section" ng-if="profile.bio">
+                        <h3><i class="fas fa-user-edit"></i> About Me</h3>
+                        <p>{{ profile.bio }}</p>
+                    </div>
+
+                    <!-- Quote Section -->
+                    <div class="info-section" ng-if="profile.quote">
+                        <h3><i class="fas fa-quote-left"></i> Favorite Quote</h3>
+                        <p><em>"{{ profile.quote }}"</em></p>
+                    </div>
+
+                    <!-- Personal Details -->
+                    <div class="info-section">
+                        <h3><i class="fas fa-user"></i> Personal Details</h3>
+                        <div class="info-item" ng-if="profile.name">
+                            <span class="info-label">Full Name:</span>
+                            <span class="info-value">{{ profile.name }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.age">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value">{{ profile.age }} years old</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.dob">
+                            <span class="info-label">Date of Birth:</span>
+                            <span class="info-value">{{ profile.dob | date:'mediumDate' }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.gender">
+                            <span class="info-label">Gender:</span>
+                            <span class="info-value">{{ profile.gender }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.bloodgroup">
+                            <span class="info-label">Blood Group:</span>
+                            <span class="info-value">{{ profile.bloodgroup }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.nationality">
+                            <span class="info-label">Nationality:</span>
+                            <span class="info-value">{{ profile.nationality }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.zodiac">
+                            <span class="info-label">Zodiac Sign:</span>
+                            <span class="info-value">{{ profile.zodiac }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.personality">
+                            <span class="info-label">Personality:</span>
+                            <span class="info-value">{{ profile.personality }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.maritalstatus">
+                            <span class="info-label">Marital Status:</span>
+                            <span class="info-value">{{ profile.maritalstatus }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="info-section">
+                        <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+                        <div class="info-item" ng-if="profile.email">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">{{ profile.email }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.phone">
+                            <span class="info-label">Phone:</span>
+                            <span class="info-value">{{ profile.phone }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.address">
+                            <span class="info-label">Address:</span>
+                            <span class="info-value">{{ profile.address }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.city || profile.country">
+                            <span class="info-label">Location:</span>
+                            <span class="info-value">{{ profile.city }}{{ profile.city && profile.country ? ', ' : '' }}{{ profile.country }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Family Information -->
+                    <div class="info-section" ng-if="profile.fathername || profile.mothername || profile.siblings">
+                        <h3><i class="fas fa-users"></i> Family</h3>
+                        <div class="info-item" ng-if="profile.fathername">
+                            <span class="info-label">Father's Name:</span>
+                            <span class="info-value">{{ profile.fathername }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.mothername">
+                            <span class="info-label">Mother's Name:</span>
+                            <span class="info-value">{{ profile.mothername }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.siblings">
+                            <span class="info-label">Siblings:</span>
+                            <span class="info-value">{{ profile.siblings }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Professional Information -->
+                    <div class="info-section" ng-if="profile.profession || profile.company || profile.education">
+                        <h3><i class="fas fa-briefcase"></i> Professional</h3>
+                        <div class="info-item" ng-if="profile.profession">
+                            <span class="info-label">Profession:</span>
+                            <span class="info-value">{{ profile.profession }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.company">
+                            <span class="info-label">Company:</span>
+                            <span class="info-value">{{ profile.company }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.education">
+                            <span class="info-label">Education:</span>
+                            <span class="info-value">{{ profile.education }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.experience">
+                            <span class="info-label">Experience:</span>
+                            <span class="info-value">{{ profile.experience }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="info-section" ng-if="profile.skills">
+                        <h3><i class="fas fa-tools"></i> Skills</h3>
+                        <div>
+                            <span class="skill-item" ng-repeat="skill in getSkillsArray()">{{ skill }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="info-section" ng-if="profile.languages">
+                        <h3><i class="fas fa-language"></i> Languages</h3>
+                        <div>
+                            <span class="skill-item" ng-repeat="language in getLanguagesArray()">{{ language }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Interests & Hobbies -->
+                    <div class="info-section" ng-if="profile.hobbies || profile.interests">
+                        <h3><i class="fas fa-heart"></i> Interests & Hobbies</h3>
+                        <div class="info-item" ng-if="profile.hobbies">
+                            <span class="info-label">Hobbies:</span>
+                            <span class="info-value">{{ profile.hobbies }}</span>
+                        </div>
+                        <div class="info-item" ng-if="profile.interests">
+                            <span class="info-label">Interests:</span>
+                            <span class="info-value">{{ profile.interests }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Goals & Achievements -->
+                    <div class="info-section" ng-if="profile.goals || profile.achievements">
+                        <h3><i class="fas fa-trophy"></i> Goals & Achievements</h3>
+                        <div class="info-item" ng-if="profile.goals">
+                            <span class="info-label">Goals:</span>
+                            <span class="info-value">{{ profile.goals }}</span>
+                        </div>
+                        <div class="achievement-item" ng-if="profile.achievements">
+                            <strong>Achievements:</strong><br>
+                            {{ profile.achievements }}
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-modern" onclick="changeTheme()">
+                            <i class="fas fa-palette"></i> Change Theme
+                        </button>
+                        <button class="btn btn-modern" onclick="downloadProfile()">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                        <button class="btn btn-modern" onclick="printProfile()">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                        <button class="btn btn-modern" onclick="shareProfile()">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                        <button class="btn btn-modern" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Save Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // Angular App
+        angular.module('IntroBookApp', [])
+        .controller('MainController', function($scope) {
+            $scope.profile = {
+                name: '',
+                age: '',
+                dob: '',
+                gender: '',
+                bloodgroup: '',
+                nationality: '',
+                email: '',
+                phone: '',
+                address: '',
+                city: '',
+                country: '',
+                fathername: '',
+                mothername: '',
+                siblings: '',
+                maritalstatus: '',
+                profession: '',
+                company: '',
+                education: '',
+                skills: '',
+                experience: '',
+                hobbies: '',
+                interests: '',
+                goals: '',
+                achievements: '',
+                languages: '',
+                linkedin: '',
+                twitter: '',
+                github: '',
+                website: '',
+                quote: '',
+                bio: '',
+                zodiac: '',
+                personality: ''
+            };
+
+            $scope.getSkillsArray = function() {
+                return $scope.profile.skills ? $scope.profile.skills.split(',').map(skill => skill.trim()) : [];
+            };
+
+            $scope.getLanguagesArray = function() {
+                return $scope.profile.languages ? $scope.profile.languages.split(',').map(lang => lang.trim()) : [];
+            };
+        });
+
+        // Theme colors
+        const themes = [
+            { primary: '#667eea', secondary: '#764ba2', accent: '#f093fb' },
+            { primary: '#11998e', secondary: '#38ef7d', accent: '#ff6b6b' },
+            { primary: '#fc466b', secondary: '#3f5efb', accent: '#feca57' },
+            { primary: '#a8edea', secondary: '#fed6e3', accent: '#ff9a9e' },
+            { primary: '#ff9a9e', secondary: '#fecfef', accent: '#fecfef' },
+            { primary: '#667eea', secondary: '#764ba2', accent: '#f093fb' }
+        ];
+        let currentThemeIndex = 0;
+
+        // Functions
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('avatarPreview');
+                output.src = reader.result;
+                updateProgress();
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function updatePreview() {
+            // Trigger Angular digest cycle for immediate update
+            const scope = angular.element(document.querySelector('[ng-controller="MainController"]')).scope();
+            scope.$apply();
+            updateProgress();
+            
+            // Smooth scroll to preview
+            document.getElementById('previewCard').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function updateProgress() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            let filled = 0;
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') filled++;
+            });
+            const progress = (filled / inputs.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function changeTheme() {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const theme = themes[currentThemeIndex];
+            
+            document.documentElement.style.setProperty('--primary-color', theme.primary);
+            document.documentElement.style.setProperty('--secondary-color', theme.secondary);
+            document.documentElement.style.setProperty('--accent-color', theme.accent);
+            
+            // Add animation effect
+            document.body.style.transition = 'all 0.5s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 500);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeBtn = document.querySelector('.theme-toggle i');
+            themeBtn.className = document.body.classList.contains('dark-theme') 
+                ? 'fas fa-sun' 
+                : 'fas fa-moon';
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function printProfile() {
+            const printWindow = window.open('', '_blank');
+            const profileContent = document.getElementById('previewCard').innerHTML;
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Profile - Print</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; margin: 20px; }
+                        .info-section { margin-bottom: 20px; page-break-inside: avoid; }
+                        .info-section h3 { color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 5px; }
+                        .info-item { margin: 5px 0; }
+                        .info-label { font-weight: bold; }
+                        .avatar { width: 150px; height: 150px; border-radius: 50%; }
+                        .action-buttons { display: none; }
+                        .social-links { display: none; }
+                    </style>
+                </head>
+                <body>${profileContent}</body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function downloadProfile() {
+            // This would typically integrate with a PDF generation library
+            alert('PDF download feature would be implemented with a PDF library like jsPDF or Puppeteer');
+        }
+
+        function shareProfile() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Profile',
+                    text: 'Check out my profile!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(window.location.href);
+                alert('Profile URL copied to clipboard!');
+            }
+        }
+
+        function saveProfile() {
+            const scope = angular.element(document.querySelector('[ng-controller="MainController"]')).scope();
+            const profileData = JSON.stringify(scope.profile);
+            
+            // Create and download JSON file
+            const blob = new Blob([profileData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'profile_data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Auto-update progress on input
+        document.addEventListener('input', updateProgress);
+        document.addEventListener('change', updateProgress);
+
+        // Smooth scroll for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+
+        // Add loading animation for buttons
+        document.querySelectorAll('.btn-modern').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.classList.contains('loading')) {
+                    this.classList.add('loading');
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="loading"></span> Processing...';
+                    
+                    setTimeout(() => {
+                        this.classList.remove('loading');
+                        this.innerHTML = originalText;
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
